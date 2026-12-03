@@ -1,0 +1,18 @@
+
+[project]
+name = "mcp-learning-project"
+version = "0.1.0"
+description = "My first MCP server"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=2.3.0rc1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "mcp_learning_project"
+module-root = "src"
