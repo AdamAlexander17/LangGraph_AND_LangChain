@@ -1,6 +1,11 @@
 from langchain_core.prompts import PromptTemplate
 
 # template
+# what is does :
+# It defines a structured prompt template for summarizing research papers with specific explanation style and length requirements.
+# The template includes placeholders for the paper title, explanation style, and explanation length, which will be filled at runtime.
+# this will save the template to a JSON file for later use, allowing it to be loaded and reused without redefining it each time
+
 template = PromptTemplate(
     template="""
 Please summarize the research paper titled "{paper_input}" with the following specifications:

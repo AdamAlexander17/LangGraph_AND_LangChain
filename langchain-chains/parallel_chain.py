@@ -28,11 +28,18 @@ prompt3 = PromptTemplate(
 
 parser = StrOutputParser()
 
+# RunnableParallel allows us to run multiple chains in parallel and collect their outputs
+# In this example, 'notes' and 'quiz' chains are run in parallel, and their results are passed to the merge chain
+# The merge chain then combines the outputs into a single document
+# Finally, the combined chain is invoked with the input text, and the result is printed
+# The ASCII graph of the chain structure is also printed to visualize the flow of data between the parallel and merge chains
 parallel_chain = RunnableParallel({
     'notes': prompt1 | model1 | parser,
     'quiz': prompt2 | model2 | parser
 })
 
+# The parallel chain will execute the 'notes' and 'quiz' chains simultaneously, improving efficiency for independent tasks
+# The merge chain will then combine the outputs from both chains into a single document
 merge_chain = prompt3 | model1 | parser
 
 chain = parallel_chain | merge_chain

@@ -15,7 +15,6 @@ model = ChatOpenAI()
 parser = StrOutputParser()
 
 class Feedback(BaseModel):
-
     sentiment: Literal['positive', 'negative'] = Field(description='Give the sentiment of the feedback')
 
 parser2 = PydanticOutputParser(pydantic_object=Feedback)
@@ -38,6 +37,10 @@ prompt3 = PromptTemplate(
     input_variables=['feedback']
 )
 
+
+# RunnableBranch allows us to conditionally execute different chains based on the output of a previous chain
+# In this example, the branch chain will choose between the positive and negative response chains based on the sentiment classification
+# If the sentiment cannot be determined, it will fall back to a default response indicating that the sentiment could not be found
 branch_chain = RunnableBranch(
     (lambda x:x.sentiment == 'positive', prompt2 | model | parser),
     (lambda x:x.sentiment == 'negative', prompt3 | model | parser),

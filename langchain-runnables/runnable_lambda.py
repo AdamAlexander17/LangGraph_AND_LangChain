@@ -21,8 +21,9 @@ parser = StrOutputParser()
 joke_gen_chain = RunnableSequence(prompt, model, parser)
 
 parallel_chain = RunnableParallel({
-    'joke': RunnablePassthrough(),
-    'word_count': RunnableLambda(word_count)
+    'joke': RunnablePassthrough(),# When you want to preserve the original input and pass it to the next step without modification.
+    'word_count': RunnableLambda(word_count)# 2. RunnableLambda
+# Imagine you want to transform the input using your own Python logic.
 })
 
 final_chain = RunnableSequence(joke_gen_chain, parallel_chain)

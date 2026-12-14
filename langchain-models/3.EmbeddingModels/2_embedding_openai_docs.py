@@ -11,6 +11,7 @@ documents = [
     "Paris is the capital of France"
 ]
 
+# The embed_documents method takes a list of text documents and returns their corresponding embeddings
 result = embedding.embed_documents(documents)
 
 print(str(result))
